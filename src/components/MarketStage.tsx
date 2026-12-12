@@ -68,6 +68,9 @@ export function MarketStage({
           </div>
         ))}
       </div>
+      <p className="shrink-0 text-center text-lg font-bold">
+        {active === 3 ? t.promptResult : active === 2 ? t.promptShop : t.promptOwner}
+      </p>
       <div className="flex min-h-0 w-full flex-1 items-center justify-center" style={{ containerType: "size" }}>
         <div
           className="relative aspect-square overflow-visible rounded-3xl shadow-[0_8px_30px_rgba(95,75,139,0.12)]"

@@ -160,8 +160,18 @@ const en = {
   playingNow: "🔊 Playing...",
   buy: "Buy",
   savingsWarn: "Save ฿50 first.",
-  mextyQuiz: "Continue Grade 4 Quiz in Mexty →",
-  builtWith: "Built with Convex · Exa · ElevenLabs · Mexty",
+  buyWaiting: "Waiting for Owner to Open Stall…",
+  buyFailed: "That buy didn't go through. Try again.",
+  promptOwner: "Biz Owner: set prices & click Open Stall",
+  promptShop: "Customer: pick items & click Buy or Skip & Save",
+  promptResult: "Round complete! Check your profit & savings",
+  rules: "? Rules",
+  rulesTitle: "How to play",
+  ruleRounds: "5 rounds and 3 minutes. One Biz Owner and one Customer.",
+  ruleOwnerTurn: "The Biz Owner sets each price and how many to make, then clicks Open Stall.",
+  ruleOwnerGoal: "Owner goal: reach ฿300 profit.",
+  ruleCustomerGoal: "Customer goal: buy all 3 items and keep ฿50 in the Savings Jar.",
+  builtWith: "Built with Convex · Exa · ElevenLabs",
 };
 
 const th = {
@@ -320,8 +330,18 @@ const th = {
   playingNow: "🔊 กำลังพูด...",
   buy: "ซื้อ",
   savingsWarn: "ออม ฿50 ก่อนนะ",
-  mextyQuiz: "ทำแบบทดสอบต่อใน Mexty →",
-  builtWith: "Built with Convex · Exa · ElevenLabs · Mexty",
+  buyWaiting: "รอเจ้าของเปิดร้าน…",
+  buyFailed: "ซื้อไม่สำเร็จ ลองอีกครั้ง",
+  promptOwner: "เจ้าของร้าน: ตั้งราคา แล้วกดเปิดร้าน",
+  promptShop: "ลูกค้า: เลือกของ แล้วกดซื้อ หรือข้ามแล้วออม",
+  promptResult: "จบรอบแล้ว! ดูกำไรและเงินออม",
+  rules: "? กติกา",
+  rulesTitle: "วิธีเล่น",
+  ruleRounds: "เล่น 5 รอบ ใน 3 นาที มีเจ้าของร้าน 1 คน และลูกค้า 1 คน",
+  ruleOwnerTurn: "เจ้าของร้านตั้งราคาและจำนวนที่จะทำ แล้วกดเปิดร้าน",
+  ruleOwnerGoal: "เป้าหมายเจ้าของร้าน: ทำกำไรให้ถึง ฿300",
+  ruleCustomerGoal: "เป้าหมายลูกค้า: ซื้อครบ 3 ชิ้น และเก็บ ฿50 ไว้ในกระปุกออม",
+  builtWith: "Built with Convex · Exa · ElevenLabs",
 } satisfies typeof en;
 
 export type Copy = typeof en;

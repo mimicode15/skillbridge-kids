@@ -41,6 +41,7 @@ function MatchClock({ endsAt }: { endsAt: number }) {
 export function HeaderBar({ code, round, profit, endsAt = null }: HeaderBarProps) {
   const { lang, setLang, t } = useI18n();
   const [copied, setCopied] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
   const goal = profit === null || profit === undefined ? "—" : `${formatBaht(profit)} / ${formatBaht(OWNER_PROFIT_GOAL)}`;
 
   async function copyCode() {
@@ -82,6 +83,9 @@ export function HeaderBar({ code, round, profit, endsAt = null }: HeaderBarProps
           {t.goal}: <MoneyText value={goal} className="font-display text-[24px] leading-none" />
         </span>
       </div>
+      <button type="button" className="btn-chip shrink-0 px-4 py-2 text-lg font-bold" onClick={() => setRulesOpen(true)}>
+        {t.rules}
+      </button>
       <div className="soft-pill shrink-0 overflow-hidden p-1" role="group" aria-label={lang === "th" ? "ภาษา" : "Language"}>
         <button
           type="button"
@@ -100,6 +104,30 @@ export function HeaderBar({ code, round, profit, endsAt = null }: HeaderBarProps
           ไทย
         </button>
       </div>
+      {rulesOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#3A3158]/30 p-4" onClick={() => setRulesOpen(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rules-title"
+            className="soft-card w-full max-w-lg p-6"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="rules-title" className="font-serif text-[28px] text-[#4C3B88]">
+              {t.rulesTitle}
+            </h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-[1.6]">
+              <li>{t.ruleRounds}</li>
+              <li>{t.ruleOwnerTurn}</li>
+              <li>{t.ruleOwnerGoal}</li>
+              <li>{t.ruleCustomerGoal}</li>
+            </ul>
+            <button type="button" className="btn-primary font-display mt-5 h-12 px-5 text-lg font-bold" onClick={() => setRulesOpen(false)}>
+              {lang === "th" ? "ปิด" : "Close"}
+            </button>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }

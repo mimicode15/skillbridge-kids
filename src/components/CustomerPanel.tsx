@@ -35,9 +35,10 @@ export function CustomerPanel({
   const { lang, t } = useI18n();
   const submit = useMutation(api.game.submitCustomerMove);
   const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const playing = isCustomer && room.status === "playing";
   const stallOpen = playing && room.phase === "shopping";
-  const canPick = playing;
+  const canPick = stallOpen;
   const owned = new Set(room.owned);
   const basket = selected.reduce((sum, id) => sum + room.prices[id], 0);
   const saveAmount = Math.min(SKIP_SAVE_AMOUNT, room.customerWallet);
@@ -51,13 +52,27 @@ export function CustomerPanel({
     if (!stallOpen || pending) return;
     if (action === "buy" && (selected.length === 0 || basket > room.customerWallet)) return;
     setPending(true);
+    setError(null);
     try {
-      await submit({
+      const result = await submit({
         code: room.code,
         playerId,
         action,
         selected: action === "buy" ? [...selected] : [],
       });
+      if (!result.ok) {
+        setError(
+          result.error === "wrong_phase"
+            ? t.buyWaiting
+            : result.error === "not_your_role"
+              ? t.locked
+              : result.error === "not_found"
+                ? t.notFound
+                : t.buyFailed,
+        );
+      }
+    } catch {
+      setError(t.buyFailed);
     } finally {
       setPending(false);
     }
@@ -123,8 +138,8 @@ export function CustomerPanel({
             <span className={breaksGoal || basket > room.customerWallet ? "text-[#B42318]" : ""}>{formatBaht(Math.max(0, walletAfter))}</span>
           </p>
           {breaksGoal ? <p className="text-base font-bold text-[#B42318]">{t.savingsWarn}</p> : null}
-          {playing && !stallOpen ? <p className="text-base font-bold">{t.cartWaiting}</p> : null}
           {playing && stallOpen && basket > room.customerWallet ? <p className="text-base font-bold text-[#B42318]">{t.tooPricey}</p> : null}
+          {error ? <p className="text-base font-bold text-[#B42318]">{error}</p> : null}
         </div>
 
         <CoachChat role="customer" room={room} locked={!isCustomer} />
@@ -134,9 +149,9 @@ export function CustomerPanel({
             type="button"
             disabled={!stallOpen || pending || selected.length === 0 || basket > room.customerWallet}
             onClick={() => void send("buy")}
-            className="btn-primary font-display h-16 w-full text-[22px] font-bold"
+            className={`font-display h-16 w-full px-3 text-center font-bold leading-tight ${room.status === "playing" && room.phase !== "shopping" ? "btn-chip btn-wait text-lg" : "btn-primary text-[22px]"}`}
           >
-            {t.buy}
+            {room.status === "playing" && room.phase !== "shopping" ? t.buyWaiting : t.buy}
           </button>
           <button
             type="button"

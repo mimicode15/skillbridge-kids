@@ -117,7 +117,7 @@ export function RoomClient({ code }: { code: string }) {
   const match = room;
   const display = lang === "en" ? "font-serif" : "font-sans";
   const mode: StageMode = burst ?? (match.phase === "shopping" ? "approach" : "wallet");
-  const canPick = seat === "customer" && match.status === "playing";
+  const canPick = seat === "customer" && match.status === "playing" && match.phase === "shopping";
 
   function toggleItem(id: ItemId) {
     if (!canPick || match.owned.includes(id)) return;

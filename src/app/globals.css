@@ -50,6 +50,10 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.btn-wait:disabled {
+  opacity: 1;
+}
+
 .soft-card {
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(124, 105, 196, 0.16);

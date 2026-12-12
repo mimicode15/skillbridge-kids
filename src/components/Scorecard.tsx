@@ -16,7 +16,6 @@ import { AudioTipButton } from "./AudioTipButton";
 import { useI18n } from "./LanguageProvider";
 
 const CONFETTI = ["#7C69C4", "#E6DCF8", "#0F9D7A", "#F6C7A8", "#FAF6EE", "#F3EEFF"];
-const MEXTY_URL = process.env.NEXT_PUBLIC_MEXTY_LESSON_URL || "https://mexty.ai";
 
 export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: string }) {
   const { lang, t } = useI18n();
@@ -90,15 +89,6 @@ export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: st
         <span className="text-lg font-bold">{t.narrateLesson}</span>
         <AudioTipButton text={spoken} />
       </div>
-
-      <a
-        href={MEXTY_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-chip font-display inline-flex h-16 items-center px-6 text-[22px] font-bold"
-      >
-        {t.mextyQuiz}
-      </a>
 
       <button
         type="button"
