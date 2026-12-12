@@ -4,13 +4,12 @@ import { useMutation, useQuery } from "convex/react";
 import { useEffect, useState } from "react";
 import { api } from "../../../../convex/_generated/api";
 import { type Copy } from "@/lib/i18n";
-import type { ItemId } from "@/lib/gameEngine";
 import { forgetSeat, getPlayerId, recallSeat, rememberSeat, type Seat } from "@/lib/session";
 import { CustomerPanel } from "@/components/CustomerPanel";
 import { HeaderBar } from "@/components/HeaderBar";
 import { useI18n } from "@/components/LanguageProvider";
 import { IntroOverlay } from "@/components/IntroOverlay";
-import { MarketStage, type StageMode } from "@/components/MarketStage";
+import { MarketGameCanvas, type StageMode } from "@/components/MarketGameCanvas";
 import { OwnerPanel } from "@/components/OwnerPanel";
 import { Scorecard } from "@/components/Scorecard";
 
@@ -36,15 +35,8 @@ export function RoomClient({ code }: { code: string }) {
   const [joinError, setJoinError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const [burst, setBurst] = useState<StageMode | null>(null);
-  const [selected, setSelected] = useState<ItemId[]>([]);
   const [introStep, setIntroStep] = useState<"brief" | "mission">("brief");
   const [introStatus, setIntroStatus] = useState<string | null>(null);
-  const basketKey = room ? `${room.twistToken}:${room.round}` : "";
-  const [seenBasket, setSeenBasket] = useState(basketKey);
-  if (mounted && room && seenBasket !== basketKey) {
-    setSeenBasket(basketKey);
-    setSelected([]);
-  }
   if (mounted && room && room.status !== introStatus) {
     setIntroStatus(room.status);
     if (room.status === "briefing") setIntroStep("brief");
@@ -117,12 +109,6 @@ export function RoomClient({ code }: { code: string }) {
   const match = room;
   const display = lang === "en" ? "font-serif" : "font-sans";
   const mode: StageMode = burst ?? (match.phase === "shopping" ? "approach" : "wallet");
-  const canPick = seat === "customer" && match.status === "playing" && match.phase === "shopping";
-
-  function toggleItem(id: ItemId) {
-    if (!canPick || match.owned.includes(id)) return;
-    setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
-  }
 
   const showIntro =
     Boolean(seat && playerId) &&
@@ -144,20 +130,14 @@ export function RoomClient({ code }: { code: string }) {
           <Scorecard room={match} playerId={playerId} />
         </div>
       ) : (
-        <main className="grid min-h-0 flex-1 grid-cols-[clamp(200px,26vw,380px)_minmax(0,1fr)_clamp(200px,26vw,380px)] gap-4 p-4">
+        <main className="grid min-h-0 flex-1 grid-cols-[clamp(240px,24vw,320px)_minmax(0,1fr)_clamp(240px,24vw,320px)] gap-2 p-2">
           {playerId ? (
             <OwnerPanel room={match} isOwner={seat === "owner"} playerId={playerId} />
           ) : (
             <div className="soft-card" />
           )}
           <div className="relative h-full min-h-0">
-            <MarketStage
-              room={match}
-              mode={mode}
-              selected={selected}
-              canPick={canPick}
-              onToggle={toggleItem}
-            />
+            <MarketGameCanvas room={match} mode={mode} />
             {showIntro && seat && playerId ? (
               <IntroOverlay
                 room={match}
@@ -169,13 +149,7 @@ export function RoomClient({ code }: { code: string }) {
             ) : null}
           </div>
           {playerId ? (
-            <CustomerPanel
-              room={match}
-              isCustomer={seat === "customer"}
-              playerId={playerId}
-              selected={selected}
-              onToggle={toggleItem}
-            />
+            <CustomerPanel room={match} isCustomer={seat === "customer"} playerId={playerId} />
           ) : (
             <div className="soft-card" />
           )}

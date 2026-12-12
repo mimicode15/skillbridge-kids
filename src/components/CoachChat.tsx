@@ -23,10 +23,12 @@ export function CoachChat({
   role,
   room,
   locked,
+  compact = false,
 }: {
   role: "owner" | "customer";
   room: Room;
   locked: boolean;
+  compact?: boolean;
 }) {
   const { lang, t } = useI18n();
   const ask = useAction(api.chat.askCoach);
@@ -75,12 +77,12 @@ export function CoachChat({
   }
 
   return (
-    <div className="shrink-0 border-t border-[#E2D9FA] bg-white/70 px-4 py-3">
+    <div className={`shrink-0 border-t border-[#E2D9FA] bg-white/70 ${compact ? "px-3 py-2" : "px-4 py-3"}`}>
       <div className="flex items-center gap-2">
-        <span className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-lg ${role === "owner" ? "bg-[#F3EEFF]" : "bg-[#ECFBF4]"}`} aria-hidden>
+        <span className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-base ${role === "owner" ? "bg-[#F3EEFF]" : "bg-[#ECFBF4]"}`} aria-hidden>
           {role === "owner" ? "🐘" : "🐷"}
         </span>
-        <p className="text-lg font-bold">{title}</p>
+        <p className={`${compact ? "text-sm" : "text-lg"} font-bold`}>{title}</p>
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
         {chips.map((chip) => {
@@ -100,7 +102,7 @@ export function CoachChat({
       </div>
       {reply ? (
         <div className="mt-2 flex items-start gap-2">
-          <p className="min-w-0 flex-1 text-lg leading-[1.6]">{reply}</p>
+          <p className={`min-w-0 flex-1 leading-[1.6] ${compact ? "line-clamp-2 text-sm" : "text-lg"}`}>{reply}</p>
           <AudioTipButton text={speak ?? reply} />
         </div>
       ) : null}
@@ -118,9 +120,9 @@ export function CoachChat({
           aria-label={t.askPlaceholder}
           maxLength={240}
           disabled={locked}
-          className="h-[52px] min-w-0 flex-1 rounded-2xl border border-[#E2D9FA] bg-white px-4 text-lg outline-none"
+          className={`min-w-0 flex-1 rounded-2xl border border-[#E2D9FA] bg-white px-3 outline-none ${compact ? "h-10 text-sm" : "h-[52px] px-4 text-lg"}`}
         />
-        <button type="submit" disabled={locked || pending || draft.trim().length === 0} className={`${sendColor} h-[52px] px-5 text-lg font-bold`}>
+        <button type="submit" disabled={locked || pending || draft.trim().length === 0} className={`${sendColor} px-4 font-bold ${compact ? "h-10 text-sm" : "h-[52px] px-5 text-lg"}`}>
           {pending ? "…" : t.send}
         </button>
       </form>

@@ -3,6 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { OWNER_PROFIT_GOAL, ROUNDS, formatBaht } from "@/lib/gameEngine";
+import { bindButtonPops, hydrateMute, isMuted, setMuted, subscribeMute } from "@/lib/soundFx";
 import { MoneyText } from "./MoneyText";
 import { useI18n } from "./LanguageProvider";
 
@@ -38,11 +39,23 @@ function MatchClock({ endsAt }: { endsAt: number }) {
   );
 }
 
-export function HeaderBar({ code, round, profit, endsAt = null }: HeaderBarProps) {
+export function HeaderBar({ code, round, profit, endsAt = null, compact = false }: HeaderBarProps) {
   const { lang, setLang, t } = useI18n();
   const [copied, setCopied] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [muted, setMutedState] = useState(false);
   const goal = profit === null || profit === undefined ? "—" : `${formatBaht(profit)} / ${formatBaht(OWNER_PROFIT_GOAL)}`;
+
+  useEffect(() => {
+    hydrateMute();
+    setMutedState(isMuted());
+    const unsub = subscribeMute(() => setMutedState(isMuted()));
+    const unbind = bindButtonPops();
+    return () => {
+      unsub();
+      unbind();
+    };
+  }, []);
 
   async function copyCode() {
     if (!code) return;
@@ -56,12 +69,12 @@ export function HeaderBar({ code, round, profit, endsAt = null }: HeaderBarProps
   }
 
   return (
-    <header className="z-30 flex min-h-[76px] shrink-0 items-center gap-4 px-4 py-2">
-      <h1 className="font-serif shrink-0 text-[28px] leading-none text-[#3A3158]">{t.brand}</h1>
-      <div className="flex min-w-0 flex-1 items-center justify-center gap-2 overflow-x-auto">
-        <span className="soft-pill flex shrink-0 items-center gap-2 px-4 py-2 text-base font-bold">
+    <header className={`z-30 flex shrink-0 items-center ${compact ? "min-h-14 gap-2 px-2 py-1" : "min-h-[76px] gap-4 px-4 py-2"}`}>
+      <h1 className={`font-serif shrink-0 leading-none text-[#3A3158] ${compact ? "text-[22px]" : "text-[28px]"}`}>{t.brand}</h1>
+      <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 overflow-x-auto">
+        <span className={`soft-pill flex shrink-0 items-center gap-2 font-bold ${compact ? "px-2 py-1 text-sm" : "px-4 py-2 text-base"}`}>
           <span>{t.roomCode}:</span>
-          <span className="font-display text-[22px] leading-none">{code ?? "----"}</span>
+          <span className={`font-display leading-none ${compact ? "text-lg" : "text-[22px]"}`}>{code ?? "----"}</span>
           <button
             type="button"
             onClick={() => void copyCode()}
@@ -73,17 +86,26 @@ export function HeaderBar({ code, round, profit, endsAt = null }: HeaderBarProps
             {copied ? t.copied : t.copy}
           </button>
         </span>
-        <span className="soft-pill inline-flex shrink-0 px-4 py-2 text-base font-bold">
+        <span className={`soft-pill inline-flex shrink-0 font-bold ${compact ? "px-2 py-1 text-sm" : "px-4 py-2 text-base"}`}>
           {t.round} {round ?? "–"} {t.of} {ROUNDS}
         </span>
-        <span className="soft-pill inline-flex items-center gap-2 px-4 py-2 text-base font-bold">
-          {t.time}: {endsAt ? <MatchClock endsAt={endsAt} /> : <span className="font-display text-[24px] leading-none">--:--</span>}
+        <span className={`soft-pill inline-flex items-center gap-2 font-bold ${compact ? "px-2 py-1 text-sm" : "px-4 py-2 text-base"}`}>
+          {t.time}: {endsAt ? <MatchClock endsAt={endsAt} /> : <span className={`font-display leading-none ${compact ? "text-lg" : "text-[24px]"}`}>--:--</span>}
         </span>
-        <span className="soft-pill inline-flex shrink-0 items-center gap-2 px-4 py-2 text-base font-bold">
-          {t.goal}: <MoneyText value={goal} className="font-display text-[24px] leading-none" />
+        <span className={`soft-pill inline-flex shrink-0 items-center gap-2 font-bold ${compact ? "px-2 py-1 text-sm" : "px-4 py-2 text-base"}`}>
+          {t.goal}: <MoneyText value={goal} className={`font-display leading-none ${compact ? "text-lg" : "text-[24px]"}`} />
         </span>
       </div>
-      <button type="button" className="btn-chip shrink-0 px-4 py-2 text-lg font-bold" onClick={() => setRulesOpen(true)}>
+      <button
+        type="button"
+        className="btn-chip h-10 w-10 shrink-0 text-lg"
+        aria-pressed={!muted}
+        aria-label={muted ? t.soundOff : t.soundOn}
+        onClick={() => setMuted(!isMuted())}
+      >
+        {muted ? "🔇" : "🔊"}
+      </button>
+      <button type="button" className={`btn-chip shrink-0 font-bold ${compact ? "px-3 py-1.5 text-base" : "px-4 py-2 text-lg"}`} onClick={() => setRulesOpen(true)}>
         {t.rules}
       </button>
       <div className="soft-pill shrink-0 overflow-hidden p-1" role="group" aria-label={lang === "th" ? "ภาษา" : "Language"}>

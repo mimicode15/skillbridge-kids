@@ -3,24 +3,29 @@
 import { useMutation } from "convex/react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../convex/_generated/api";
-import {
-  ITEMS,
-  OWNER_PROFIT_GOAL,
-  effectiveUnitCost,
-  estimateTourists,
-  formatBaht,
-  itemName,
-  stockingCost,
-  type ItemId,
-} from "@/lib/gameEngine";
+import { ITEM_IDS, OWNER_PROFIT_GOAL, formatBaht, stockingCost, type CountMap } from "@/lib/gameEngine";
 import type { Doc } from "../../convex/_generated/dataModel";
 import { CoachChat } from "./CoachChat";
-import { ItemGlyph } from "./ItemGlyph";
 import { MoneyText } from "./MoneyText";
 import { useI18n } from "./LanguageProvider";
 
 type Room = Doc<"rooms">;
-const QTY_MAX = 5;
+
+const PRICE_PLANS = {
+  bargain: { cotton_tee: 60, classic_elephant_pants: 80, tiedye_elephant_pants: 100 },
+  fair: { cotton_tee: 80, classic_elephant_pants: 110, tiedye_elephant_pants: 140 },
+  trap: { cotton_tee: 120, classic_elephant_pants: 160, tiedye_elephant_pants: 200 },
+} as const satisfies Record<string, CountMap>;
+
+const STOCK_PLANS = {
+  small: { cotton_tee: 1, classic_elephant_pants: 1, tiedye_elephant_pants: 1 },
+  medium: { cotton_tee: 2, classic_elephant_pants: 2, tiedye_elephant_pants: 2 },
+  big: { cotton_tee: 3, classic_elephant_pants: 3, tiedye_elephant_pants: 3 },
+} as const satisfies Record<string, CountMap>;
+
+function sameMap(a: CountMap, b: CountMap): boolean {
+  return ITEM_IDS.every((id) => a[id] === b[id]);
+}
 
 export function OwnerPanel({
   room,
@@ -59,9 +64,10 @@ export function OwnerPanel({
   const shownPrices = canEdit ? prices : room.prices;
   const shownStock = canEdit ? stock : room.stock;
   const cost = stockingCost(shownStock, room.twist.costDelta);
-  const tourists = estimateTourists(shownPrices, room.twist);
   const overBudget = cost > room.ownerCash;
   const goalWidth = Math.max(0, Math.min(100, (room.ownerProfit / OWNER_PROFIT_GOAL) * 100));
+  const strategy = (Object.keys(PRICE_PLANS) as (keyof typeof PRICE_PLANS)[]).find((id) => sameMap(PRICE_PLANS[id], shownPrices));
+  const batch = (Object.keys(STOCK_PLANS) as (keyof typeof STOCK_PLANS)[]).find((id) => sameMap(STOCK_PLANS[id], shownStock));
 
   function push(nextPrices: Room["prices"], nextStock: Room["stock"]) {
     if (!canEdit) return;
@@ -76,14 +82,16 @@ export function OwnerPanel({
     }, 120);
   }
 
-  function setPrice(id: ItemId, value: number) {
-    const next = { ...shownPrices, [id]: value };
+  function chooseStrategy(id: keyof typeof PRICE_PLANS) {
+    if (!canEdit) return;
+    const next = PRICE_PLANS[id];
     setPrices(next);
     push(next, shownStock);
   }
 
-  function setItemStock(id: ItemId, value: number) {
-    const next = { ...shownStock, [id]: value };
+  function chooseStock(id: keyof typeof STOCK_PLANS) {
+    if (!canEdit) return;
+    const next = STOCK_PLANS[id];
     setStock(next);
     push(shownPrices, next);
   }
@@ -107,121 +115,107 @@ export function OwnerPanel({
     }
   }
 
+  const plans: { id: keyof typeof PRICE_PLANS; name: string; hint: string; tone: string }[] = [
+    { id: "bargain", name: t.bargainName, hint: t.bargainHint, tone: "ring-[#0F9D7A]" },
+    { id: "fair", name: t.fairName, hint: t.fairHint, tone: "ring-[#7C69C4]" },
+    { id: "trap", name: t.trapName, hint: t.trapHint, tone: "ring-[#B42318]" },
+  ];
+  const batches: { id: keyof typeof STOCK_PLANS; label: string }[] = [
+    { id: "small", label: t.stockSmall },
+    { id: "medium", label: t.stockMedium },
+    { id: "big", label: t.stockBig },
+  ];
+
   return (
     <section className="soft-card flex h-full min-h-0 flex-col overflow-hidden">
       {waiting ? (
-        <p className="shrink-0 bg-[#F3EEFF] px-4 py-2 text-center text-lg font-bold text-[#4C3B88]">
+        <p className="shrink-0 bg-[#F3EEFF] px-3 py-1.5 text-center text-base font-bold text-[#4C3B88]">
           {room.ownerId ? t.partnerTurn : t.waitingPartner}
         </p>
       ) : null}
       <div className={`flex min-h-0 flex-1 flex-col ${waiting ? "pointer-events-none" : ""}`}>
-        <div className="shrink-0 bg-[#F3EEFF] px-4 pb-3 pt-4">
+        <div className="shrink-0 bg-[#F3EEFF] px-3 pb-2 pt-3">
           <div className="flex items-center gap-2">
-            <h2 className="font-serif text-[28px] leading-none text-[#4C3B88]">{t.bizOwner}</h2>
-            <span className={`rounded-full px-3 py-1 text-base font-bold ${isOwner ? "bg-[#7C69C4] text-white" : "bg-white/80 text-[#4C3B88]"}`}>
+            <h2 className="font-serif text-xl leading-none text-[#4C3B88]">{t.bizOwner}</h2>
+            <span className={`rounded-full px-2.5 py-0.5 text-sm font-bold ${isOwner ? "bg-[#7C69C4] text-white" : "bg-white/80 text-[#4C3B88]"}`}>
               {isOwner ? t.you : room.ownerId ? t.partner : t.emptySeat}
             </span>
           </div>
-          <div className="mt-3 flex items-end justify-between gap-3 text-lg font-bold">
+          <div className="mt-2 flex items-end justify-between gap-2 text-base font-bold">
             <span>
-              {t.cash}: <MoneyText value={formatBaht(room.ownerCash)} className="font-display text-[28px] leading-none" />
+              {t.cash}: <MoneyText value={formatBaht(room.ownerCash)} className="font-display text-xl leading-none" />
             </span>
             <span>
-              {t.goal}: <MoneyText value={`${formatBaht(room.ownerProfit)} / ${formatBaht(OWNER_PROFIT_GOAL)}`} className="font-display text-[28px] leading-none" />
+              {t.goal}: <MoneyText value={`${formatBaht(room.ownerProfit)}/${formatBaht(OWNER_PROFIT_GOAL)}`} className="font-display text-xl leading-none" />
             </span>
           </div>
-          <div className="mt-3 h-4 overflow-hidden rounded-full bg-white/80">
+          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/80">
             <div className="h-full rounded-full bg-[#7C69C4]" style={{ width: `${goalWidth}%` }} />
           </div>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
-          {ITEMS.map((item) => {
-            const unit = effectiveUnitCost(item.id, room.twist.costDelta);
-            const price = shownPrices[item.id];
-            const profitEach = price - unit;
-            const qty = shownStock[item.id];
+        <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 py-2">
+          <p className="rounded-2xl bg-white/80 px-3 py-1.5 text-sm font-bold leading-tight text-[#4C3B88]">{t.ownerMissionShort}</p>
+          <p className="text-sm font-bold">{t.pickStrategy}</p>
+          {plans.map((plan) => {
+            const pricesForPlan = PRICE_PLANS[plan.id];
+            const on = strategy === plan.id;
             return (
-              <article key={item.id} className="rounded-2xl bg-white/80 p-4 shadow-[0_8px_30px_rgba(95,75,139,0.07)]">
-                <div className="flex items-center gap-3">
-                  <ItemGlyph id={item.id} className="h-12 w-12 shrink-0" />
-                  <h3 className="font-serif text-[22px] leading-none">{itemName(item.id, lang)}</h3>
-                </div>
-                <p className="mt-3 text-lg font-bold">{t.price}</p>
-                <div className="mt-1 flex items-center gap-2">
-                  <StepButton label="-" disabled={!canEdit || price <= item.minPrice} onClick={() => setPrice(item.id, price - 5)} />
-                  <span className="font-display min-w-24 text-center text-[32px] font-bold leading-none">{formatBaht(price)}</span>
-                  <StepButton label="+" disabled={!canEdit || price >= item.maxPrice} onClick={() => setPrice(item.id, price + 5)} />
-                </div>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {[
-                    [t.cheap, item.minPrice],
-                    [t.fair, item.defaultPrice],
-                    [t.pricey, item.maxPrice],
-                  ].map(([label, value]) => (
-                    <button
-                      key={label}
-                      type="button"
-                      disabled={!canEdit}
-                      onClick={() => setPrice(item.id, Number(value))}
-                      className="btn-chip px-3 py-1 text-base font-bold"
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <p className="mt-3 text-lg font-bold">{t.makeQty}</p>
-                <div className="mt-1 flex items-center gap-2">
-                  <StepButton label="-" disabled={!canEdit || qty <= 0} onClick={() => setItemStock(item.id, qty - 1)} />
-                  <span className="font-display min-w-12 text-center text-[32px] font-bold leading-none">{qty}</span>
-                  <StepButton label="+" disabled={!canEdit || qty >= QTY_MAX} onClick={() => setItemStock(item.id, Math.min(QTY_MAX, qty + 1))} />
-                </div>
-                <p className="mt-2 text-base font-bold">
-                  {t.costToMake} {formatBaht(unit)}
-                </p>
-                <p className={`text-base font-bold ${profitEach < 0 ? "text-[#B42318]" : "text-[#0F9D7A]"}`}>
-                  {t.profitEach} {formatBaht(profitEach)}
-                </p>
-                <p className="text-base font-bold">
-                  {t.people}: {tourists[item.id]}
-                </p>
-              </article>
+              <button
+                key={plan.id}
+                type="button"
+                disabled={!canEdit}
+                onClick={() => chooseStrategy(plan.id)}
+                aria-pressed={on}
+                className={`w-full rounded-2xl bg-white/90 px-2.5 py-1.5 text-left shadow-[0_8px_30px_rgba(95,75,139,0.07)] ${on ? `ring-4 ${plan.tone}` : "ring-1 ring-[#E2D9FA]"}`}
+              >
+                <span className="block text-sm font-bold leading-tight">
+                  {plan.id === "bargain" ? "🟢" : plan.id === "fair" ? "🟣" : "🔴"} {plan.name}
+                </span>
+                <span className="mt-0.5 block text-xs font-bold leading-tight text-[#3A3158]">
+                  {t.teeShort} {formatBaht(pricesForPlan.cotton_tee)} · {t.pantsShort} {formatBaht(pricesForPlan.classic_elephant_pants)} · {t.dyeShort}{" "}
+                  {formatBaht(pricesForPlan.tiedye_elephant_pants)}
+                </span>
+                <span className="block text-xs leading-tight text-[#4C3B88]">{plan.hint}</span>
+              </button>
             );
           })}
-          <p className={`font-display text-[24px] font-bold ${overBudget ? "text-[#B42318]" : ""}`}>
-            {t.totalCost} {formatBaht(cost)}
-            {overBudget ? ` · ${lang === "th" ? "เงินสดไม่พอ" : "Need more cash"}` : ""}
-          </p>
-          {error ? <p className="text-base font-bold text-[#B42318]">{error}</p> : null}
+          <p className="text-sm font-bold">{t.pickStock}</p>
+          <div className="grid grid-cols-3 gap-1.5">
+            {batches.map((item) => {
+              const batchCost = stockingCost(STOCK_PLANS[item.id], room.twist.costDelta);
+              const on = batch === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  disabled={!canEdit}
+                  onClick={() => chooseStock(item.id)}
+                  aria-pressed={on}
+                  className={`rounded-2xl px-1 py-1.5 text-center text-xs font-bold leading-tight ${on ? "bg-[#7C69C4] text-white" : "btn-chip"}`}
+                >
+                  <span className="block">{item.label}</span>
+                  <span className="block">-{formatBaht(batchCost)}</span>
+                </button>
+              );
+            })}
+          </div>
+          {overBudget ? <p className="text-sm font-bold text-[#B42318]">{lang === "th" ? "เงินสดไม่พอสำหรับชุดนี้" : "Not enough cash for this batch"}</p> : null}
+          {error ? <p className="text-sm font-bold text-[#B42318]">{error}</p> : null}
         </div>
 
-        <CoachChat role="owner" room={room} locked={!isOwner} />
-
-        <div className="shrink-0 p-4 pt-0">
+        <div className="shrink-0 px-3 pb-2">
           <button
             type="button"
             onClick={() => void openStall()}
             disabled={!canEdit || overBudget || pending || room.status !== "playing"}
-            className="btn-primary font-display h-16 w-full text-[22px] font-bold"
+            className={`font-display h-12 w-full text-lg font-bold ${room.phase === "shopping" ? "btn-chip btn-wait" : "btn-primary"}`}
           >
-            {room.phase === "shopping" ? t.stallOpen : t.openStall}
+            {room.phase === "shopping" ? t.waitingCustomer : t.openLantern}
           </button>
         </div>
+        <CoachChat role="owner" room={room} locked={!isOwner} compact />
       </div>
     </section>
-  );
-}
-
-function StepButton({ label, disabled, onClick }: { label: string; disabled: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      aria-label={label}
-      className="btn-chip h-14 w-14 text-[28px] font-bold leading-none"
-    >
-      {label}
-    </button>
   );
 }
