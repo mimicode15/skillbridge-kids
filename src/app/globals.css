@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-noto), "Noto Sans Thai Looped", sans-serif;
+  --font-display: var(--font-fredoka), Fredoka, sans-serif;
+  --color-cream: #fff6e5;
+  --color-lavender: #e6dcf8;
+  --color-forest: #1b5e3b;
+  --color-ink: #143028;
+  --color-owner: #1b5e3b;
+  --color-owner-tint: #e6dcf8;
+  --color-customer: #e6dcf8;
+  --color-customer-tint: #f3ecff;
+  --color-need: #1b5e3b;
+  --color-want: #5c4a86;
+  --color-gain: #1b5e3b;
+  --color-loss: #b42318;
+  --color-wood: #c4a882;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: #fff6e5;
+  color: #143028;
+  line-height: 1.6;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+}
+
+button,
+input,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  opacity: 1;
+}
+
+.hard-card {
+  background: #ffffff;
+  border: 2px solid #143028;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #143028;
+}
+
+.hard-pill {
+  background: #ffffff;
+  border: 2px solid #143028;
+  border-radius: 999px;
+}
+
+.press {
+  border: 2px solid #143028;
+  box-shadow: 0 4px 0 #143028;
+  transition: transform 180ms ease;
+}
+
+.press:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #143028;
+}
+
+@keyframes coin-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.coin-pop {
+  animation: coin-pop 220ms ease;
+  display: inline-block;
+}
+
+@keyframes walk-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.walk-bob {
+  animation: walk-bob 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-pop,
+  .walk-bob,
+  .press {
+    animation: none;
+    transition: none;
+  }
 }
