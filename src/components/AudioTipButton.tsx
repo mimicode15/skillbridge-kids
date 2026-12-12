@@ -62,7 +62,7 @@ export function AudioTipButton({ text }: { text: string; compact?: boolean }) {
       type="button"
       onClick={() => void onClick()}
       aria-label={label}
-      className="press inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#E6DCF8] px-3 text-base font-bold"
+      className="btn-chip inline-flex h-12 shrink-0 items-center gap-2 px-3 text-base font-bold"
     >
       <Volume2 className="h-5 w-5" aria-hidden />
       {label}

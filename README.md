@@ -1,4 +1,4 @@
-# SkillBridge AI
+# SkillBridge Kids
 
 Two players. One Chiang Mai night-market simulation. Real skills for Thai students in grades 1–4.
 

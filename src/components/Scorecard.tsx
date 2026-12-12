@@ -15,7 +15,7 @@ import type { Doc } from "../../convex/_generated/dataModel";
 import { AudioTipButton } from "./AudioTipButton";
 import { useI18n } from "./LanguageProvider";
 
-const CONFETTI = ["#1B5E3B", "#E6DCF8", "#5C4A86", "#CDB8F0", "#FFF6E5", "#F3ECFF"];
+const CONFETTI = ["#7C69C4", "#E6DCF8", "#0F9D7A", "#F6C7A8", "#FAF6EE", "#F3EEFF"];
 const MEXTY_URL = process.env.NEXT_PUBLIC_MEXTY_LESSON_URL || "https://mexty.ai";
 
 export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: string }) {
@@ -25,7 +25,7 @@ export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: st
   const ownerDid = ownerWins(room.ownerProfit);
   const customerDid = customerWins(room.owned, room.customerSavings);
   const headline = ownerDid && customerDid ? t.bothWin : ownerDid ? t.ownerOnly : customerDid ? t.customerOnly : t.neither;
-  const display = lang === "en" ? "font-display" : "font-sans";
+  const display = lang === "en" ? "font-serif" : "font-sans";
   const lessons = buildLessons(room);
   const spoken = narration(lessons, "th");
 
@@ -37,7 +37,7 @@ export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: st
 
   return (
     <section className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-3 py-3">
-      <div className="hard-card relative overflow-hidden bg-white p-5">
+      <div className="soft-card relative overflow-hidden p-6">
         <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-around" aria-hidden>
           {CONFETTI.map((color, index) => (
             <span
@@ -76,9 +76,9 @@ export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: st
           const body = lang === "th" ? lesson.bodyTh : lesson.bodyEn;
           const other = lang === "th" ? lesson.bodyEn : lesson.bodyTh;
           return (
-            <article key={lesson.id} className="hard-card bg-white p-3">
+            <article key={lesson.id} className="soft-card p-4">
               <p className="text-base font-bold">{lesson.role === "owner" ? t.bizOwner : t.customerRole}</p>
-              <h3 className="font-display mt-1 text-[22px] font-bold">{title}</h3>
+              <h3 className="font-serif mt-1 text-[22px]">{title}</h3>
               <p className="mt-1 text-lg leading-[1.6]">{body}</p>
               <p className="mt-1 text-base leading-[1.6]">{other}</p>
             </article>
@@ -95,7 +95,7 @@ export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: st
         href={MEXTY_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="press font-display inline-flex h-16 items-center rounded-full bg-[#E6DCF8] px-6 text-[22px] font-bold"
+        className="btn-chip font-display inline-flex h-16 items-center px-6 text-[22px] font-bold"
       >
         {t.mextyQuiz}
       </a>
@@ -104,12 +104,12 @@ export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: st
         type="button"
         disabled={pending}
         onClick={() => void playAgain()}
-        className="press font-display h-16 w-fit rounded-full bg-[#1B5E3B] px-6 text-[22px] font-bold text-white"
+        className="btn-primary font-display h-16 w-fit px-6 text-[22px] font-bold"
       >
         {t.playAgain}
       </button>
       <p className="text-lg">{t.playAgainHint}</p>
-      <p className="hard-pill w-fit px-4 py-1 text-base font-bold">{t.builtWith}</p>
+      <p className="soft-pill w-fit px-4 py-2 text-base font-bold">{t.builtWith}</p>
     </section>
   );
 }
@@ -128,7 +128,7 @@ function ResultChip({
   again: string;
 }) {
   return (
-    <div className={`rounded-2xl border-2 border-[#143028] p-3 ${ok ? "bg-[#E6DCF8]" : "bg-[#FFF6E5]"}`}>
+    <div className={`rounded-2xl p-4 ${ok ? "bg-[#F3EEFF]" : "bg-[#FFF4EC]"}`}>
       <p className="text-base font-bold">{ok ? win : again}</p>
       <p className="font-display text-[22px] font-bold">{title}</p>
       <p className="text-lg">{detail}</p>

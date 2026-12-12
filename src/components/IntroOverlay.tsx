@@ -27,7 +27,7 @@ export function IntroOverlay({
   const markReady = useMutation(api.rooms.markReady);
   const releaseMarket = useMutation(api.rooms.releaseMarket);
   const [pending, setPending] = useState(false);
-  const display = lang === "en" ? "font-display" : "font-sans";
+  const display = lang === "en" ? "font-serif" : "font-sans";
   const mineReady = seat === "owner" ? Boolean(room.ownerReady) : Boolean(room.customerReady);
   const partnerSeated = seat === "owner" ? Boolean(room.customerId) : Boolean(room.ownerId);
   const twistTitle = lang === "th" ? room.twist.titleTh : room.twist.titleEn;
@@ -63,8 +63,8 @@ export function IntroOverlay({
   }
 
   return (
-    <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#FFF6E5] p-4">
-      <div className="hard-card w-full max-w-md bg-white p-5">
+    <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#FAF6EE]/80 p-4 backdrop-blur-md">
+      <div className="soft-card w-full max-w-md p-6">
         {room.status === "lobby" ? (
           <>
             <h2 className={`${display} text-[28px]`}>{t.brand}</h2>
@@ -73,7 +73,7 @@ export function IntroOverlay({
               type="button"
               disabled={pending}
               onClick={() => void demo()}
-              className="press font-display mt-4 h-16 rounded-full bg-[#1B5E3B] px-5 text-[22px] font-bold text-white"
+              className="btn-primary font-display mt-4 h-16 px-5 text-[22px] font-bold"
             >
               {t.startDemo}
             </button>
@@ -88,7 +88,7 @@ export function IntroOverlay({
             <button
               type="button"
               onClick={onSeeMission}
-              className="press font-display mt-4 h-16 rounded-full bg-[#1B5E3B] px-5 text-[22px] font-bold text-white"
+              className="btn-primary font-display mt-4 h-16 px-5 text-[22px] font-bold"
             >
               {t.seeMission}
             </button>
@@ -102,7 +102,7 @@ export function IntroOverlay({
               type="button"
               disabled={pending || mineReady}
               onClick={() => void ready()}
-              className="press font-display mt-4 h-16 rounded-full bg-[#E6DCF8] px-5 text-[22px] font-bold text-[#143028]"
+              className="btn-primary font-display mt-4 h-16 px-5 text-[22px] font-bold"
             >
               {mineReady ? t.waitingReady : t.imReady}
             </button>
@@ -129,7 +129,7 @@ function Countdown({ startedAt, openLabel }: { startedAt: number; openLabel: str
   const label = elapsed < 750 ? "3" : elapsed < 1500 ? "2" : elapsed < 2250 ? "1" : openLabel;
   const big = label === "3" || label === "2" || label === "1";
   return (
-    <p className={`font-display text-center text-[#143028] ${big ? "text-8xl" : "text-[28px]"}`} aria-live="assertive">
+    <p className={`font-serif text-center text-[#4C3B88] ${big ? "text-8xl" : "text-[28px]"}`} aria-live="assertive">
       {label}
     </p>
   );

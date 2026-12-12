@@ -1,32 +1,42 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-noto), "Noto Sans Thai Looped", sans-serif;
+  --font-sans: var(--font-noto), "Noto Sans Thai", sans-serif;
   --font-display: var(--font-fredoka), Fredoka, sans-serif;
-  --color-cream: #fff6e5;
-  --color-lavender: #e6dcf8;
-  --color-forest: #1b5e3b;
-  --color-ink: #143028;
-  --color-owner: #1b5e3b;
-  --color-owner-tint: #e6dcf8;
-  --color-customer: #e6dcf8;
-  --color-customer-tint: #f3ecff;
-  --color-need: #1b5e3b;
-  --color-want: #5c4a86;
-  --color-gain: #1b5e3b;
-  --color-loss: #b42318;
-  --color-wood: #c4a882;
+  --font-serif: var(--font-playfair), var(--font-noto), Georgia, serif;
+  --color-cream: #faf6ee;
+  --color-ink: #3a3158;
+  --color-violet: #7c69c4;
+  --color-mint: #0f9d7a;
 }
 
 html,
 body {
-  background: #fff6e5;
-  color: #143028;
+  background: #faf6ee;
+  color: #3a3158;
   line-height: 1.6;
 }
 
 body {
   min-height: 100%;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(124, 105, 196, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 105, 196, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 42%, transparent 78%);
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 button,
@@ -36,31 +46,75 @@ a {
 }
 
 button:disabled {
-  opacity: 1;
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-.hard-card {
-  background: #ffffff;
-  border: 2px solid #143028;
-  border-radius: 16px;
-  box-shadow: 0 4px 0 #143028;
+.soft-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(124, 105, 196, 0.16);
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(95, 75, 139, 0.07);
+  backdrop-filter: blur(12px);
 }
 
-.hard-pill {
-  background: #ffffff;
-  border: 2px solid #143028;
+.soft-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(124, 105, 196, 0.16);
   border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(95, 75, 139, 0.07);
+  backdrop-filter: blur(12px);
 }
 
-.press {
-  border: 2px solid #143028;
-  box-shadow: 0 4px 0 #143028;
-  transition: transform 180ms ease;
+.btn-primary {
+  border-radius: 16px;
+  background: linear-gradient(to bottom, #8b78d8, #725ec0);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(114, 94, 192, 0.22);
+  transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
-.press:active {
-  transform: translateY(4px);
-  box-shadow: 0 0 0 #143028;
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(114, 94, 192, 0.28);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-mint {
+  border-radius: 16px;
+  background: linear-gradient(to bottom, #3dbe9a, #0f9d7a);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(15, 157, 122, 0.2);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-mint:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 157, 122, 0.26);
+}
+
+.btn-mint:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-chip {
+  border-radius: 12px;
+  border: 1px solid #e2d9fa;
+  background: #f4f0fe;
+  color: #4c3b88;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.btn-chip:hover:not(:disabled) {
+  background: #eae2fd;
+  transform: translateY(-2px);
+}
+
+.btn-chip:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
 }
 
 @keyframes coin-pop {
@@ -97,7 +151,9 @@ button:disabled {
 @media (prefers-reduced-motion: reduce) {
   .coin-pop,
   .walk-bob,
-  .press {
+  .btn-primary,
+  .btn-mint,
+  .btn-chip {
     animation: none;
     transition: none;
   }

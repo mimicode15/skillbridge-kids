@@ -108,44 +108,44 @@ export function OwnerPanel({
   }
 
   return (
-    <section className="hard-card flex h-full min-h-0 flex-col overflow-hidden bg-white">
+    <section className="soft-card flex h-full min-h-0 flex-col overflow-hidden">
       {waiting ? (
-        <p className="shrink-0 bg-[#1B5E3B] px-3 py-2 text-center text-lg font-bold text-white">
+        <p className="shrink-0 bg-[#F3EEFF] px-4 py-2 text-center text-lg font-bold text-[#4C3B88]">
           {room.ownerId ? t.partnerTurn : t.waitingPartner}
         </p>
       ) : null}
       <div className={`flex min-h-0 flex-1 flex-col ${waiting ? "pointer-events-none" : ""}`}>
-        <div className="shrink-0 px-3 pt-3">
+        <div className="shrink-0 bg-[#F3EEFF] px-4 pb-3 pt-4">
           <div className="flex items-center gap-2">
-            <h2 className="font-display text-[28px] font-bold leading-none">{t.bizOwner}</h2>
-            <span className={`rounded-full border-2 border-[#143028] px-3 py-1 text-base font-bold ${isOwner ? "bg-[#1B5E3B] text-white" : "bg-[#E6DCF8]"}`}>
+            <h2 className="font-serif text-[28px] leading-none text-[#4C3B88]">{t.bizOwner}</h2>
+            <span className={`rounded-full px-3 py-1 text-base font-bold ${isOwner ? "bg-[#7C69C4] text-white" : "bg-white/80 text-[#4C3B88]"}`}>
               {isOwner ? t.you : room.ownerId ? t.partner : t.emptySeat}
             </span>
           </div>
-          <div className="mt-2 flex items-end justify-between gap-2 text-lg font-bold">
+          <div className="mt-3 flex items-end justify-between gap-3 text-lg font-bold">
             <span>
-              {t.cash} <MoneyText value={formatBaht(room.ownerCash)} className="font-display text-[28px] leading-none" />
+              {t.cash}: <MoneyText value={formatBaht(room.ownerCash)} className="font-display text-[28px] leading-none" />
             </span>
             <span>
-              {t.goal} <MoneyText value={`${formatBaht(room.ownerProfit)} / ${formatBaht(OWNER_PROFIT_GOAL)}`} className="font-display text-[28px] leading-none" />
+              {t.goal}: <MoneyText value={`${formatBaht(room.ownerProfit)} / ${formatBaht(OWNER_PROFIT_GOAL)}`} className="font-display text-[28px] leading-none" />
             </span>
           </div>
-          <div className="mt-2 h-4 overflow-hidden rounded-full border-2 border-[#143028] bg-[#E6DCF8]">
-            <div className="h-full bg-[#1B5E3B]" style={{ width: `${goalWidth}%` }} />
+          <div className="mt-3 h-4 overflow-hidden rounded-full bg-white/80">
+            <div className="h-full rounded-full bg-[#7C69C4]" style={{ width: `${goalWidth}%` }} />
           </div>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
           {ITEMS.map((item) => {
             const unit = effectiveUnitCost(item.id, room.twist.costDelta);
             const price = shownPrices[item.id];
             const profitEach = price - unit;
             const qty = shownStock[item.id];
             return (
-              <article key={item.id} className="hard-card p-3">
-                <div className="flex items-center gap-2">
+              <article key={item.id} className="rounded-2xl bg-white/80 p-4 shadow-[0_8px_30px_rgba(95,75,139,0.07)]">
+                <div className="flex items-center gap-3">
                   <ItemGlyph id={item.id} className="h-12 w-12 shrink-0" />
-                  <h3 className="font-display text-[22px] font-bold leading-none">{itemName(item.id, lang)}</h3>
+                  <h3 className="font-serif text-[22px] leading-none">{itemName(item.id, lang)}</h3>
                 </div>
                 <p className="mt-3 text-lg font-bold">{t.price}</p>
                 <div className="mt-1 flex items-center gap-2">
@@ -164,7 +164,7 @@ export function OwnerPanel({
                       type="button"
                       disabled={!canEdit}
                       onClick={() => setPrice(item.id, Number(value))}
-                      className="rounded-full border-2 border-[#143028] bg-white px-3 py-1 text-base font-bold"
+                      className="btn-chip px-3 py-1 text-base font-bold"
                     >
                       {label}
                     </button>
@@ -179,7 +179,7 @@ export function OwnerPanel({
                 <p className="mt-2 text-base font-bold">
                   {t.costToMake} {formatBaht(unit)}
                 </p>
-                <p className={`text-base font-bold ${profitEach < 0 ? "text-[#B42318]" : "text-[#1B5E3B]"}`}>
+                <p className={`text-base font-bold ${profitEach < 0 ? "text-[#B42318]" : "text-[#0F9D7A]"}`}>
                   {t.profitEach} {formatBaht(profitEach)}
                 </p>
                 <p className="text-base font-bold">
@@ -197,12 +197,12 @@ export function OwnerPanel({
 
         <CoachChat role="owner" room={room} locked={!isOwner} />
 
-        <div className="shrink-0 p-3 pt-0">
+        <div className="shrink-0 p-4 pt-0">
           <button
             type="button"
             onClick={() => void openStall()}
             disabled={!canEdit || overBudget || pending || room.status !== "playing"}
-            className="press font-display h-16 w-full rounded-full bg-[#1B5E3B] text-[22px] font-bold text-white"
+            className="btn-primary font-display h-16 w-full text-[22px] font-bold"
           >
             {room.phase === "shopping" ? t.stallOpen : t.openStall}
           </button>
@@ -219,7 +219,7 @@ function StepButton({ label, disabled, onClick }: { label: string; disabled: boo
       disabled={disabled}
       onClick={onClick}
       aria-label={label}
-      className="press h-14 w-14 rounded-2xl bg-white text-[28px] font-bold leading-none"
+      className="btn-chip h-14 w-14 text-[28px] font-bold leading-none"
     >
       {label}
     </button>

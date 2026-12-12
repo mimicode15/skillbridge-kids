@@ -17,7 +17,7 @@ import { Scorecard } from "@/components/Scorecard";
 export function RoomLoading() {
   return (
     <div className="flex h-screen items-center justify-center overflow-hidden" suppressHydrationWarning>
-      <p className="text-lg font-bold text-[#143028]" suppressHydrationWarning>
+      <p className="font-serif text-[28px] text-[#4C3B88]" suppressHydrationWarning>
         Opening the stall…
       </p>
     </div>
@@ -115,7 +115,7 @@ export function RoomClient({ code }: { code: string }) {
   }
 
   const match = room;
-  const display = lang === "en" ? "font-display" : "font-sans";
+  const display = lang === "en" ? "font-serif" : "font-sans";
   const mode: StageMode = burst ?? (match.phase === "shopping" ? "approach" : "wallet");
   const canPick = seat === "customer" && match.status === "playing";
 
@@ -144,11 +144,11 @@ export function RoomClient({ code }: { code: string }) {
           <Scorecard room={match} playerId={playerId} />
         </div>
       ) : (
-        <main className="grid min-h-0 flex-1 grid-cols-[clamp(200px,26vw,380px)_minmax(0,1fr)_clamp(200px,26vw,380px)] gap-3 px-3 pb-3">
+        <main className="grid min-h-0 flex-1 grid-cols-[clamp(200px,26vw,380px)_minmax(0,1fr)_clamp(200px,26vw,380px)] gap-4 p-4">
           {playerId ? (
             <OwnerPanel room={match} isOwner={seat === "owner"} playerId={playerId} />
           ) : (
-            <div className="hard-card bg-white" />
+            <div className="soft-card" />
           )}
           <div className="relative h-full min-h-0">
             <MarketStage
@@ -177,13 +177,13 @@ export function RoomClient({ code }: { code: string }) {
               onToggle={toggleItem}
             />
           ) : (
-            <div className="hard-card bg-white" />
+            <div className="soft-card" />
           )}
         </main>
       )}
       {booted && !seat ? (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#FFF6E5] p-4">
-          <div className="hard-card w-full max-w-md bg-white p-6">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#FAF6EE]/85 p-4 backdrop-blur-md">
+          <div className="soft-card w-full max-w-md p-6">
             <h2 className={`${display} text-[28px]`}>{t.joinThis}</h2>
             <p className="mt-1 text-lg font-bold">
               {t.roomCode} {match.code}
@@ -192,7 +192,7 @@ export function RoomClient({ code }: { code: string }) {
             <div className="mt-4 grid gap-2">
               <button
                 type="button"
-                className="press font-display h-16 rounded-full bg-[#1B5E3B] text-[22px] font-bold text-white"
+                className="btn-primary font-display h-16 text-[22px] font-bold"
                 onClick={() => {
                   rememberSeat(normalized, "owner");
                   setJoinError(null);
@@ -203,7 +203,7 @@ export function RoomClient({ code }: { code: string }) {
               </button>
               <button
                 type="button"
-                className="press font-display h-16 rounded-full bg-[#E6DCF8] text-[22px] font-bold text-[#143028]"
+                className="btn-mint font-display h-16 text-[22px] font-bold"
                 onClick={() => {
                   rememberSeat(normalized, "customer");
                   setJoinError(null);

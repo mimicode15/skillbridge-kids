@@ -18,7 +18,7 @@ export function Lobby() {
   const [code, setCode] = useState("");
   const [pending, setPending] = useState<"create" | "join" | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const display = lang === "en" ? "font-display" : "font-sans";
+  const display = lang === "en" ? "font-serif" : "font-sans";
 
   async function create() {
     setPending("create");
@@ -63,7 +63,7 @@ export function Lobby() {
           <p className="mt-3 max-w-xl text-lg leading-[1.6]">{t.lobbyLead}</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <section className="hard-card bg-white p-5">
+          <section className="soft-card bg-[#F3EEFF] p-5">
             <h3 className={`${display} text-[28px]`}>{t.createRoom}</h3>
             <p className="mt-1 text-lg">{t.pickRole}</p>
             <RolePicker value={createSeat} onChange={setCreateSeat} ownerLabel={t.bizOwner} customerLabel={t.customerRole} />
@@ -71,12 +71,12 @@ export function Lobby() {
               type="button"
               disabled={pending !== null}
               onClick={() => void create()}
-              className="press font-display mt-4 h-16 w-full rounded-full bg-[#1B5E3B] text-[22px] font-bold text-white"
+              className="btn-primary font-display mt-4 h-16 w-full text-[22px] font-bold"
             >
               {t.createRoom}
             </button>
           </section>
-          <section className="hard-card bg-white p-5">
+          <section className="soft-card bg-[#ECFBF4] p-5">
             <h3 className={`${display} text-[28px]`}>{t.joinRoom}</h3>
             <p className="mt-1 text-lg">{t.pickRole}</p>
             <input
@@ -85,21 +85,21 @@ export function Lobby() {
               placeholder={t.codePlaceholder}
               aria-label={t.roomCode}
               maxLength={4}
-              className="font-display mt-4 w-full rounded-2xl border-2 border-[#143028] bg-[#FFF6E5] px-4 py-3 text-center text-[28px] font-bold outline-none"
+              className="font-display mt-4 w-full rounded-2xl border border-[#E2D9FA] bg-white/90 px-4 py-3 text-center text-[28px] font-bold outline-none"
             />
             <RolePicker value={joinSeat} onChange={setJoinSeat} ownerLabel={t.bizOwner} customerLabel={t.customerRole} />
             <button
               type="button"
               disabled={pending !== null || code.length !== 4}
               onClick={() => void join()}
-              className="press font-display mt-4 h-16 w-full rounded-full bg-[#E6DCF8] text-[22px] font-bold text-[#143028]"
+              className="btn-mint font-display mt-4 h-16 w-full text-[22px] font-bold"
             >
               {t.joinRoom}
             </button>
           </section>
         </div>
         {error ? <p className="text-center text-lg font-bold text-[#B42318]">{error}</p> : null}
-        <p className="hard-pill mx-auto w-fit px-4 py-1 text-base font-bold">{t.builtWith}</p>
+        <p className="soft-pill mx-auto w-fit px-4 py-2 text-base font-bold">{t.builtWith}</p>
       </main>
     </div>
   );
@@ -122,7 +122,7 @@ function RolePicker({
         type="button"
         aria-pressed={value === "owner"}
         onClick={() => onChange("owner")}
-        className={`rounded-2xl border-2 border-[#143028] px-3 py-3 text-lg font-bold ${value === "owner" ? "bg-[#1B5E3B] text-white" : "bg-[#E6DCF8]"}`}
+        className={`rounded-2xl px-3 py-3 text-lg font-bold ${value === "owner" ? "btn-primary" : "btn-chip"}`}
       >
         {ownerLabel}
       </button>
@@ -130,7 +130,7 @@ function RolePicker({
         type="button"
         aria-pressed={value === "customer"}
         onClick={() => onChange("customer")}
-        className={`rounded-2xl border-2 border-[#143028] px-3 py-3 text-lg font-bold ${value === "customer" ? "bg-[#E6DCF8] text-[#143028]" : "bg-[#F3ECFF]"}`}
+        className={`rounded-2xl px-3 py-3 text-lg font-bold ${value === "customer" ? "btn-mint" : "btn-chip"}`}
       >
         {customerLabel}
       </button>

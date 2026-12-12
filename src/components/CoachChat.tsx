@@ -36,8 +36,7 @@ export function CoachChat({
   const [pending, setPending] = useState(false);
   const chips = role === "owner" ? OWNER_CHIPS : CUSTOMER_CHIPS;
   const title = role === "owner" ? t.coachOwner : t.coachCustomer;
-  const tint = role === "owner" ? "bg-[#E6DCF8]" : "bg-[#F3ECFF]";
-  const sendColor = role === "owner" ? "bg-[#1B5E3B] text-white" : "bg-[#E6DCF8] text-[#143028]";
+  const sendColor = "btn-primary";
 
   async function send(question: string) {
     const text = question.trim();
@@ -76,9 +75,9 @@ export function CoachChat({
   }
 
   return (
-    <div className="shrink-0 border-t-2 border-[#143028] bg-white px-3 py-2">
+    <div className="shrink-0 border-t border-[#E2D9FA] bg-white/70 px-4 py-3">
       <div className="flex items-center gap-2">
-        <span className={`inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#143028] text-lg ${tint}`} aria-hidden>
+        <span className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-lg ${role === "owner" ? "bg-[#F3EEFF]" : "bg-[#ECFBF4]"}`} aria-hidden>
           {role === "owner" ? "🐘" : "🐷"}
         </span>
         <p className="text-lg font-bold">{title}</p>
@@ -92,7 +91,7 @@ export function CoachChat({
               type="button"
               disabled={locked || pending}
               onClick={() => void send(label)}
-              className={`rounded-full border-2 border-[#143028] px-3 py-1 text-base font-bold ${tint}`}
+              className="btn-chip px-3 py-1 text-base font-bold"
             >
               {label}
             </button>
@@ -119,9 +118,9 @@ export function CoachChat({
           aria-label={t.askPlaceholder}
           maxLength={240}
           disabled={locked}
-          className="h-[52px] min-w-0 flex-1 rounded-full border-2 border-[#143028] bg-white px-4 text-lg outline-none"
+          className="h-[52px] min-w-0 flex-1 rounded-2xl border border-[#E2D9FA] bg-white px-4 text-lg outline-none"
         />
-        <button type="submit" disabled={locked || pending || draft.trim().length === 0} className={`press h-[52px] rounded-full px-4 text-lg font-bold ${sendColor}`}>
+        <button type="submit" disabled={locked || pending || draft.trim().length === 0} className={`${sendColor} h-[52px] px-5 text-lg font-bold`}>
           {pending ? "…" : t.send}
         </button>
       </form>

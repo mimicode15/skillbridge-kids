@@ -4,7 +4,7 @@ import { formatBaht, itemName } from "./gameEngine";
 export type Lang = "en" | "th";
 
 const en = {
-  brand: "SkillBridge AI",
+  brand: "SkillBridge Kids",
   tagline: "2 players. 1 simulation. Real skills learned.",
   roomCode: "Room Code",
   round: "Round",
@@ -165,7 +165,7 @@ const en = {
 };
 
 const th = {
-  brand: "SkillBridge AI",
+  brand: "SkillBridge Kids",
   tagline: "ผู้เล่น 2 คน. เกมจำลอง 1 เกม. ทักษะที่ใช้ได้จริง.",
   roomCode: "รหัสห้อง",
   round: "รอบ",
