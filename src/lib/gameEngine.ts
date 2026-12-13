@@ -101,102 +101,78 @@ export type Twist = {
 export const TWISTS: readonly Twist[] = [
   {
     id: "night_bazaar_tourist_rush",
-    titleEn: "Night Bazaar Tourist Rush",
-    titleTh: "นักท่องเที่ยวทะลักไนท์บาซาร์",
-    summaryEn:
-      "Tourists are pouring into the Night Bazaar, and classic elephant pants are the souvenir they want.",
-    summaryTh:
-      "นักท่องเที่ยวแห่มาไนท์บาซาร์ และกางเกงช้างลายคลาสสิกคือของฝากที่พวกเขาตามหา",
+    titleEn: "Heatwave Alert",
+    titleTh: "คลื่นความร้อน",
+    summaryEn: "Everyone wants a cold scoop, so thirst is high. Ice still costs the usual wholesale price.",
+    summaryTh: "ทุกคนอยากได้ของเย็น ความกระหายเลยสูง น้ำแข็งยังราคาเดิม",
     demandMultiplier: 1.5,
     costDelta: 0,
     itemBoost: "classic_elephant_pants",
     concept: "Price vs. Demand",
-    ownerTipEn:
-      "Classic pants are popular tonight — stock more, but if the price is too high the crowd will walk past.",
-    ownerTipTh:
-      "กางเกงคลาสสิกขายดีคืนนี้ — เตรียมของเพิ่ม แต่ถ้าราคาสูงไปคนจะเดินผ่าน",
-    customerTipEn:
-      "Classic pants may cost more tonight. They are a want, so check your wallet before you buy.",
-    customerTipTh:
-      "กางเกงคลาสสิกอาจแพงขึ้นคืนนี้ เป็นของอยากได้ ตรวจกระเป๋าก่อนซื้อ",
+    ownerTipEn: "Thirst is high. Stock a few more scoops, but a greedy price still sends kids away.",
+    ownerTipTh: "คนกระหายมาก เตรียมสกู๊ปเพิ่มได้ แต่ราคาแพงไปเด็กจะเดินจาก",
+    customerTipEn: "A cold scoop is a want. Check the tag against your robot-toy savings before you buy.",
+    customerTipTh: "ไอศกรีมเป็นของอยากได้ เทียบป้ายกับเงินออมซื้อของเล่นก่อนซื้อ",
   },
   {
     id: "elephant_pants_go_viral",
-    titleEn: "Elephant Pants Go Viral",
-    titleTh: "กางเกงช้างกำลังเป็นกระแส",
-    summaryEn:
-      "Tie-dye elephant pants are all over photos tonight, so more shoppers are looking for them.",
-    summaryTh:
-      "กางเกงช้างมัดย้อมโผล่ในรูปทั่วคืนนี้ เลยมีคนมาหาซื้อมากขึ้น",
+    titleEn: "School's Out",
+    titleTh: "โรงเรียนเลิกแล้ว",
+    summaryEn: "Kids have a little extra allowance and they want ice cream, but only while the crowd lasts.",
+    summaryTh: "เด็กมีค่าขนมเพิ่มและอยากได้ไอศกรีม แต่คนเยอะแค่ช่วงสั้นๆ",
     demandMultiplier: 1.4,
     costDelta: 0,
     itemBoost: "tiedye_elephant_pants",
     concept: "Price vs. Demand",
-    ownerTipEn:
-      "Tie-dye pants are the popular pair. A fair price can sell more than a sky-high one.",
-    ownerTipTh:
-      "กางเกงมัดย้อมกำลังดัง ราคาพอดีขายได้มากกว่าตั้งราคาสูงลิ่ว",
-    customerTipEn:
-      "Tie-dye pants are a want. Buy them only if you can still cover needs and savings.",
-    customerTipTh:
-      "กางเกงมัดย้อมเป็นของอยากได้ ซื้อเมื่อยังเหลือเงินสำหรับของจำเป็นและเงินออม",
+    ownerTipEn: "More kids are out. A fair scoop price sells. A sky-high one does not.",
+    ownerTipTh: "เด็กออกมาเยอะ ราคาพอดีขายได้ ราคาสูงลิ่วขายไม่ได้",
+    customerTipEn: "You have a bit more allowance. Ice cream is still a want, so leave room for the ฿60 toy.",
+    customerTipTh: "มีค่าขนมเพิ่มนิดหน่อย ไอศกรีมยังเป็นของอยากได้ เหลือเงินไว้ซื้อของเล่น ฿60",
   },
   {
     id: "sudden_rain_tha_phae",
-    titleEn: "Sudden Rain at Tha Phae Gate",
-    titleTh: "ฝนตกกะทันหันที่ประตูท่าแพ",
-    summaryEn:
-      "Rain at Tha Phae Gate sends shoppers under cover. Fewer people browse, but a cotton tee is still the useful buy.",
-    summaryTh:
-      "ฝนที่ประตูท่าแพทำให้คนเข้าร้านน้อยลง แต่เสื้อยืดผ้าฝ้ายยังเป็นของมีประโยชน์",
+    titleEn: "Afternoon Rain",
+    titleTh: "ฝนตอนบ่าย",
+    summaryEn: "Rain sends shoppers home. Fewer kids stop for ice cream, so unsold scoops are more likely to melt.",
+    summaryTh: "ฝนทำให้คนกลับบ้าน เด็กแวะซื้อน้อยลง สกู๊ปที่เหลือเลยมีโอกาสละลาย",
     demandMultiplier: 0.6,
     costDelta: 0,
     itemBoost: "cotton_tee",
     concept: "Needs vs. Wants",
-    ownerTipEn:
-      "Fewer shoppers tonight. Stock less, and keep the cotton tee ready — it is the need people still buy.",
-    ownerTipTh:
-      "ลูกค้าน้อยลงคืนนี้ เตรียมของให้น้อยลง และเก็บเสื้อยืดไว้ เพราะเป็นของจำเป็นที่คนยังซื้อ",
-    customerTipEn:
-      "A cotton tee is a need. Wants can wait while you protect your savings.",
-    customerTipTh: "เสื้อยืดเป็นของจำเป็น ของอยากได้รอได้ เพื่อรักษาเงินออม",
+    ownerTipEn: "Fewer shoppers in the rain. Buy a small batch so you do not pay for ice that melts.",
+    ownerTipTh: "ฝนตกคนเข้าน้อย ซื้อของชุดเล็ก จะได้ไม่จ่ายค่าน้ำแข็งที่ละลาย",
+    customerTipEn: "A rainy day is a good day to save. Ice cream can wait. The robot toy cannot spend itself.",
+    customerTipTh: "วันที่ฝนตกเหมาะกับการออม ไอศกรีมรอได้ ของเล่นต้องใช้เงินที่เก็บไว้",
   },
   {
     id: "warorot_fabric_sale",
-    titleEn: "Warorot Market Fabric Sale",
-    titleTh: "ตลาดวโรรสลดราคาผ้า",
-    summaryEn:
-      "Fabric is cheaper at Warorot Market today, so each piece costs the stall less to make.",
-    summaryTh: "ผ้าที่ตลาดวโรรสถูกลงวันนี้ ร้านเลยจ่ายต้นทุนต่อชิ้นน้อยลง",
+    titleEn: "Cheap Ice Delivery",
+    titleTh: "น้ำแข็งส่งมาถูกลง",
+    summaryEn: "Wholesale ice is cheaper today, so each scoop costs the cart less to make.",
+    summaryTh: "น้ำแข็งส่งวันนี้ถูกลง สกู๊ปเลยมีต้นทุนน้อยลง",
     demandMultiplier: 1,
     costDelta: -15,
     itemBoost: null,
     concept: "Profit",
-    ownerTipEn:
-      "Your costs dropped. You can price a little lower and still keep a healthy profit.",
-    ownerTipTh: "ต้นทุนลดลง ตั้งราคาต่ำลงนิดได้ และยังมีกำไรดี",
-    customerTipEn:
-      "Prices may fall tonight. Compare the tag with your plan before you buy a want.",
-    customerTipTh: "ราคาอาจถูกลงคืนนี้ เทียบป้ายกับแผนของคุณก่อนซื้อของอยากได้",
+    ownerTipEn: "Ice costs less. You can price a little lower and still keep a profit on every scoop.",
+    ownerTipTh: "น้ำแข็งถูกลง ตั้งราคาต่ำลงนิดได้ และยังมีกำไรต่อสกู๊ป",
+    customerTipEn: "The tag may be lower. It is still a want, so compare it with the ฿60 you are saving.",
+    customerTipTh: "ป้ายอาจถูกลง แต่ยังเป็นของอยากได้ เทียบกับ ฿60 ที่กำลังออม",
   },
   {
     id: "cotton_price_spike",
-    titleEn: "Cotton Fabric Price Spike",
-    titleTh: "ราคาผ้าฝ้ายพุ่ง",
-    summaryEn:
-      "Cotton fabric costs more tonight, so tees are more expensive for the stall to make.",
-    summaryTh: "ผ้าฝ้ายแพงขึ้นคืนนี้ เสื้อยืดเลยมีต้นทุนสูงขึ้นสำหรับร้าน",
+    titleEn: "Ice Blocks Cost More",
+    titleTh: "ก้อนน้ำแข็งแพงขึ้น",
+    summaryEn: "Ice blocks cost ฿5 more per scoop today. A low menu price can lose money.",
+    summaryTh: "ก้อนน้ำแข็งแพงขึ้นสกู๊ปละ ฿5 วันนี้ ราคาเมนูต่ำไปอาจขาดทุน",
     demandMultiplier: 1,
     costDelta: 15,
     itemBoost: null,
     concept: "Profit",
-    ownerTipEn:
-      "Tee costs went up. Check that your price still leaves profit after the higher cost.",
-    ownerTipTh: "ต้นทุนเสื้อสูงขึ้น ตรวจว่าราคาขายยังเหลือกำไรหลังหักต้นทุน",
-    customerTipEn:
-      "Needs can get pricier. Buy the tee if you need it, and skip a want to protect savings.",
-    customerTipTh:
-      "ของจำเป็นอาจแพงขึ้น ซื้อเสื้อถ้ายังต้องการ และข้ามของอยากได้เพื่อรักษาเงินออม",
+    ownerTipEn: "Each scoop costs more. Check the profit-per-scoop badge before you open.",
+    ownerTipTh: "สกู๊ปละต้นทุนสูงขึ้น ดูกำไรต่อสกู๊ปก่อนเปิดร้าน",
+    customerTipEn: "Prices may jump. Walk away if the cone would eat your robot-toy savings.",
+    customerTipTh: "ราคาอาจสูงขึ้น เดินจากไปถ้าไอศกรีมจะกินเงินออมของเล่น",
   },
 ];
 

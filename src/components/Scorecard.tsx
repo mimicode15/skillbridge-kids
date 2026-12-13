@@ -3,13 +3,9 @@
 import { useMutation } from "convex/react";
 import { useState } from "react";
 import { api } from "../../convex/_generated/api";
-import {
-  CUSTOMER_SAVINGS_GOAL,
-  OWNER_PROFIT_GOAL,
-  customerWins,
-  formatBaht,
-  ownerWins,
-} from "@/lib/gameEngine";
+import { formatBaht } from "@/lib/gameEngine";
+import { ICE_PROFIT_GOAL, ICE_SAVINGS_GOAL } from "@/lib/gameTypes";
+import { customerAhead, ownerAhead } from "@/lib/roundEngine";
 import { buildLessons, narration } from "@/lib/lessons";
 import type { Doc } from "../../convex/_generated/dataModel";
 import { AudioTipButton } from "./AudioTipButton";
@@ -21,8 +17,8 @@ export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: st
   const { lang, t } = useI18n();
   const reset = useMutation(api.rooms.resetRoom);
   const [pending, setPending] = useState(false);
-  const ownerDid = ownerWins(room.ownerProfit);
-  const customerDid = customerWins(room.owned, room.customerSavings);
+  const ownerDid = ownerAhead(room.ownerProfit);
+  const customerDid = customerAhead(room.customerSavings);
   const headline = ownerDid && customerDid ? t.bothWin : ownerDid ? t.ownerOnly : customerDid ? t.customerOnly : t.neither;
   const display = lang === "en" ? "font-serif" : "font-sans";
   const lessons = buildLessons(room);
@@ -55,14 +51,14 @@ export function Scorecard({ room, playerId }: { room: Doc<"rooms">; playerId: st
           <ResultChip
             ok={ownerDid}
             title={t.ownerWinsLabel}
-            detail={`${t.finalProfit} ${formatBaht(room.ownerProfit)} / ${formatBaht(OWNER_PROFIT_GOAL)}`}
+            detail={`${t.finalProfit} ${formatBaht(room.ownerProfit)} / ${formatBaht(ICE_PROFIT_GOAL)}`}
             win={t.winShort}
             again={t.tryAgainShort}
           />
           <ResultChip
             ok={customerDid}
             title={t.customerWinsLabel}
-            detail={`${room.owned.length}/3 ${t.items} · ${formatBaht(room.customerSavings)} / ${formatBaht(CUSTOMER_SAVINGS_GOAL)}`}
+            detail={`${formatBaht(room.customerSavings)} / ${formatBaht(ICE_SAVINGS_GOAL)} · ${"★".repeat(Math.min(5, room.ice?.happiness ?? 0)) || "☆"}`}
             win={t.winShort}
             again={t.tryAgainShort}
           />

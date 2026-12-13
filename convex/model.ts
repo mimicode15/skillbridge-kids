@@ -71,6 +71,28 @@ export const roundResultV = v.object({
   titleTh: v.string(),
 });
 
+export const perkV = v.union(v.literal("sample"), v.literal("bulk_ice"), v.literal("flash_sale"));
+
+export const reasonV = v.union(v.literal("regular"), v.literal("rain"), v.literal("allowance"));
+
+export const iceV = v.object({
+  scoops: v.number(),
+  price: v.number(),
+  perk: v.union(perkV, v.null()),
+  offerPrice: v.union(v.number(), v.null()),
+  offerScoops: v.union(v.number(), v.null()),
+  offerReason: v.union(reasonV, v.null()),
+  happiness: v.number(),
+  cones: v.number(),
+  eventEndsAt: v.number(),
+  lastTakeawayEn: v.string(),
+  lastTakeawayTh: v.string(),
+  lastOutcome: v.union(v.literal("deal"), v.literal("walk"), v.null()),
+  lastProfit: v.number(),
+  lastWaste: v.number(),
+  lastPaid: v.number(),
+});
+
 export const roomFields = {
   code: v.string(),
   status: v.union(
@@ -84,7 +106,7 @@ export const roomFields = {
   customerReady: v.optional(v.boolean()),
   countdownStartedAt: v.optional(v.union(v.number(), v.null())),
   endsAt: v.optional(v.union(v.number(), v.null())),
-  phase: v.union(v.literal("lobby"), v.literal("pricing"), v.literal("shopping")),
+  phase: v.union(v.literal("lobby"), v.literal("pricing"), v.literal("shopping"), v.literal("bargain")),
   round: v.number(),
   twistToken: v.number(),
   ownerId: v.union(v.string(), v.null()),
@@ -100,6 +122,7 @@ export const roomFields = {
   news: newsV,
   lastRound: v.union(roundResultV, v.null()),
   history: v.array(roundResultV),
+  ice: v.optional(iceV),
 };
 
 export const roomReturnV = v.object({

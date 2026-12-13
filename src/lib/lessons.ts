@@ -1,11 +1,10 @@
 import {
-  CUSTOMER_SAVINGS_GOAL,
   ITEM_IDS,
-  OWNER_PROFIT_GOAL,
   formatBaht,
   itemName,
   type ItemId,
 } from "./gameEngine";
+import { ICE_PROFIT_GOAL, ICE_SAVINGS_GOAL } from "./gameTypes";
 
 export type LessonId = "profit" | "demand" | "needs" | "budget";
 
@@ -64,7 +63,6 @@ export function buildLessons(match: Match): Lesson[] {
   const cost = sum(nights, "stockingCost");
   const savedMoves = sum(nights, "saved");
   const order = purchaseOrder(nights);
-  const teeFirst = order[0] === "cotton_tee";
   const hasTee = match.owned.includes("cotton_tee") || order.includes("cotton_tee");
   const widest = nights.reduce<Night | null>((best, night) => {
     if (!best || demandGap(night) > demandGap(best)) return night;
@@ -76,12 +74,12 @@ export function buildLessons(match: Match): Lesson[] {
 
   const profitBodyEn =
     nights.length === 0
-      ? `Profit is what is left after you pay for stock. You have ${formatBaht(match.ownerProfit)} so far, and the goal is ${formatBaht(OWNER_PROFIT_GOAL)}.`
-      : `Sales brought in ${formatBaht(revenue)} and stock cost ${formatBaht(cost)}. Revenue minus cost left ${formatBaht(match.ownerProfit)} profit, toward the ${formatBaht(OWNER_PROFIT_GOAL)} goal.`;
+      ? `Profit is what is left after you pay for ice. You have ${formatBaht(match.ownerProfit)} so far, and the goal is ${formatBaht(ICE_PROFIT_GOAL)}.`
+      : `Scoops brought in ${formatBaht(revenue)} and the ice cost ${formatBaht(cost)}. Revenue minus cost left ${formatBaht(match.ownerProfit)} profit, toward ${formatBaht(ICE_PROFIT_GOAL)}.`;
   const profitBodyTh =
     nights.length === 0
-      ? `กำไรคือเงินที่เหลือหลังจ่ายค่าสต็อก ตอนนี้มี ${formatBaht(match.ownerProfit)} เป้าหมายคือ ${formatBaht(OWNER_PROFIT_GOAL)}`
-      : `ขายได้ ${formatBaht(revenue)} และจ่ายค่าสต็อก ${formatBaht(cost)} รายได้ลบต้นทุนเหลือกำไร ${formatBaht(match.ownerProfit)} จากเป้า ${formatBaht(OWNER_PROFIT_GOAL)}`;
+      ? `กำไรคือเงินที่เหลือหลังจ่ายค่าน้ำแข็ง ตอนนี้มี ${formatBaht(match.ownerProfit)} เป้าหมายคือ ${formatBaht(ICE_PROFIT_GOAL)}`
+      : `ขายได้ ${formatBaht(revenue)} และจ่ายค่าน้ำแข็ง ${formatBaht(cost)} รายได้ลบต้นทุนเหลือกำไร ${formatBaht(match.ownerProfit)} จากเป้า ${formatBaht(ICE_PROFIT_GOAL)}`;
 
   let demandBodyEn =
     "A lower fair price brings more shoppers. A price that is too high makes tourists and the customer walk past.";
@@ -99,25 +97,21 @@ export function buildLessons(match: Match): Lesson[] {
   }
 
   const needsBodyEn = hasTee
-    ? teeFirst
-      ? `The cotton tee is a need, and you bought it before the fun pants. Elephant pants are wants, so the useful shirt came first.`
-      : `You got the cotton tee, a need. The elephant pants are wants. Next time, put the tee in the bag before the fun pairs.`
-    : `The cotton tee is the need. Classic and tie-dye elephant pants are wants. Buy the tee before the pants so the useful shirt is not left behind.`;
+    ? `You bought ice cream, which is a want. The robot toy is the plan, so saving still comes first.`
+    : `Ice cream is a want. Saving ฿60 for the robot toy is the plan. A walk-away protects that money.`;
   const needsBodyTh = hasTee
-    ? teeFirst
-      ? `เสื้อยืดผ้าฝ้ายเป็นของจำเป็น และคุณซื้อมันก่อนกางเกงสนุก กางเกงช้างเป็นของอยากได้ ของจำเป็นมาก่อน`
-      : `คุณได้เสื้อยืดผ้าฝ้ายซึ่งเป็นของจำเป็น กางเกงช้างเป็นของอยากได้ ครั้งหน้าเอาเสื้อเข้าถุงก่อนกางเกง`
-    : `เสื้อยืดผ้าฝ้ายเป็นของจำเป็น กางเกงช้างทั้งสองแบบเป็นของอยากได้ ซื้อเสื้อก่อนกางเกง เพื่อไม่ให้ของจำเป็นตกหล่น`;
+    ? `คุณซื้อไอศกรีมซึ่งเป็นของอยากได้ ของเล่นหุ่นยนต์คือแผน ดังนั้นเงินออมยังมาก่อน`
+    : `ไอศกรีมเป็นของอยากได้ การออม ฿60 ซื้อของเล่นคือแผน การเดินจากไปช่วยรักษาเงินนั้น`;
 
-  const budgetBodyEn = `The jar holds ${formatBaht(match.customerSavings)} and the goal is ${formatBaht(CUSTOMER_SAVINGS_GOAL)}. Skip & Save moved ${formatBaht(savedMoves)} in, so that money could not be spent on a want.`;
-  const budgetBodyTh = `กระปุกมี ${formatBaht(match.customerSavings)} เป้าหมายคือ ${formatBaht(CUSTOMER_SAVINGS_GOAL)} การข้ามแล้วออมใส่กระปุกไป ${formatBaht(savedMoves)} เงินก้อนนั้นเลยไม่ถูกใช้กับของอยากได้`;
+  const budgetBodyEn = `The jar holds ${formatBaht(match.customerSavings)} and the robot toy costs ${formatBaht(ICE_SAVINGS_GOAL)}. Walking away saved ${formatBaht(savedMoves)} that was not spent on a want.`;
+  const budgetBodyTh = `กระปุกมี ${formatBaht(match.customerSavings)} ของเล่นราคา ${formatBaht(ICE_SAVINGS_GOAL)} การเดินไปออมเก็บได้ ${formatBaht(savedMoves)} ที่ไม่ได้ใช้กับของอยากได้`;
 
   return [
     {
       id: "profit",
       role: "owner",
       earned: nights.length > 0,
-      progress: Math.max(0, Math.min(100, (match.ownerProfit / OWNER_PROFIT_GOAL) * 100)),
+      progress: Math.max(0, Math.min(100, (match.ownerProfit / ICE_PROFIT_GOAL) * 100)),
       titleEn: "Profit (Revenue − Cost)",
       titleTh: "กำไร (รายได้ − ต้นทุน)",
       bodyEn: profitBodyEn,
@@ -146,8 +140,8 @@ export function buildLessons(match: Match): Lesson[] {
     {
       id: "budget",
       role: "customer",
-      earned: match.customerSavings >= CUSTOMER_SAVINGS_GOAL,
-      progress: Math.max(0, Math.min(100, (match.customerSavings / CUSTOMER_SAVINGS_GOAL) * 100)),
+      earned: match.customerSavings >= ICE_SAVINGS_GOAL,
+      progress: Math.max(0, Math.min(100, (match.customerSavings / ICE_SAVINGS_GOAL) * 100)),
       titleEn: "Budgeting & Paying Yourself First",
       titleTh: "จัดงบและจ่ายให้ตัวเองก่อน",
       bodyEn: budgetBodyEn,

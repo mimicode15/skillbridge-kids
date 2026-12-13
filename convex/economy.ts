@@ -1,13 +1,8 @@
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import type { MutationCtx } from "./_generated/server";
-import {
-  CUSTOMER_START_WALLET,
-  OWNER_START_CASH,
-  defaultPrices,
-  defaultStock,
-  fallbackTwistForRound,
-} from "../src/lib/gameEngine";
+import { defaultPrices, defaultStock, fallbackTwistForRound } from "../src/lib/gameEngine";
+import { defaultIce, ICE_OWNER_CASH, ICE_WALLET } from "../src/lib/gameTypes";
 
 export function economyReset(token: number) {
   return {
@@ -19,9 +14,9 @@ export function economyReset(token: number) {
     endsAt: null,
     round: 1,
     twistToken: token,
-    ownerCash: OWNER_START_CASH,
+    ownerCash: ICE_OWNER_CASH,
     ownerProfit: 0,
-    customerWallet: CUSTOMER_START_WALLET,
+    customerWallet: ICE_WALLET,
     customerSavings: 0,
     owned: [],
     prices: defaultPrices(),
@@ -30,6 +25,7 @@ export function economyReset(token: number) {
     news: null,
     lastRound: null,
     history: [],
+    ice: defaultIce(),
   };
 }
 

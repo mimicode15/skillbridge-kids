@@ -10,13 +10,13 @@ import { useI18n } from "./LanguageProvider";
 type Room = Doc<"rooms">;
 
 const OWNER_CHIPS = [
-  { en: "Too pricey?", th: "แพงไปไหม?" },
-  { en: "How to profit?", th: "ทำกำไรยังไง?" },
+  { en: "Price fair?", th: "ราคาพอดีไหม?" },
+  { en: "Stock too much?", th: "ซื้อของเยอะไปไหม?" },
 ];
 
 const CUSTOMER_CHIPS = [
-  { en: "Still save ฿50?", th: "ยังออม ฿50?" },
-  { en: "Need or want?", th: "จำเป็นหรืออยาก?" },
+  { en: "Save for the toy?", th: "ออมซื้อของเล่น?" },
+  { en: "Bargain or buy?", th: "ต่อหรือซื้อ?" },
 ];
 
 export function CoachChat({

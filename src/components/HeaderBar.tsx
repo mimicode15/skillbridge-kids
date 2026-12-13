@@ -2,7 +2,8 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
-import { OWNER_PROFIT_GOAL, ROUNDS, formatBaht } from "@/lib/gameEngine";
+import { ROUNDS, formatBaht } from "@/lib/gameEngine";
+import { ICE_PROFIT_GOAL } from "@/lib/gameTypes";
 import { bindButtonPops, hydrateMute, isMuted, setMuted, subscribeMute } from "@/lib/soundFx";
 import { MoneyText } from "./MoneyText";
 import { useI18n } from "./LanguageProvider";
@@ -44,7 +45,7 @@ export function HeaderBar({ code, round, profit, endsAt = null, compact = false 
   const [copied, setCopied] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [muted, setMutedState] = useState(false);
-  const goal = profit === null || profit === undefined ? "—" : `${formatBaht(profit)} / ${formatBaht(OWNER_PROFIT_GOAL)}`;
+  const goal = profit === null || profit === undefined ? "—" : `${formatBaht(profit)} / ${formatBaht(ICE_PROFIT_GOAL)}`;
 
   useEffect(() => {
     hydrateMute();

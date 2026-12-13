@@ -3,6 +3,7 @@ import { internal } from "./_generated/api";
 import { internalMutation, mutation, query } from "./_generated/server";
 import type { MutationCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
+import { defaultIce } from "../src/lib/gameTypes";
 import { economyReset, scheduleTwist } from "./economy";
 import { okResultV, roomReturnV } from "./model";
 import { findRoomByCode, normalizeCode } from "./roomStore";
@@ -169,10 +170,12 @@ async function openMarketIfDue(ctx: MutationCtx, roomId: Id<"rooms">) {
   const started = room.countdownStartedAt ?? 0;
   if (Date.now() < started + 2800) return;
   const endsAt = Date.now() + MATCH_MS;
+  const ice = room.ice ?? defaultIce();
   await ctx.db.patch(room._id, {
     status: "playing",
     phase: "pricing",
     endsAt,
+    ice: { ...ice, eventEndsAt: Date.now() + 5000 },
   });
   await ctx.scheduler.runAfter(MATCH_MS, internal.rooms.finishOnTime, { roomId });
 }

@@ -15,6 +15,7 @@ import type * as elevenlabs from "../elevenlabs.js";
 import type * as exa from "../exa.js";
 import type * as game from "../game.js";
 import type * as gamemaker from "../gamemaker.js";
+import type * as ice from "../ice.js";
 import type * as llm from "../llm.js";
 import type * as model from "../model.js";
 import type * as roomStore from "../roomStore.js";
@@ -34,6 +35,7 @@ declare const fullApi: ApiFromModules<{
   exa: typeof exa;
   game: typeof game;
   gamemaker: typeof gamemaker;
+  ice: typeof ice;
   llm: typeof llm;
   model: typeof model;
   roomStore: typeof roomStore;

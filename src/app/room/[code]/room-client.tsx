@@ -1,17 +1,23 @@
 "use client";
 
 import { useMutation, useQuery } from "convex/react";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { api } from "../../../../convex/_generated/api";
 import { type Copy } from "@/lib/i18n";
 import { forgetSeat, getPlayerId, recallSeat, rememberSeat, type Seat } from "@/lib/session";
-import { CustomerPanel } from "@/components/CustomerPanel";
 import { HeaderBar } from "@/components/HeaderBar";
 import { useI18n } from "@/components/LanguageProvider";
 import { IntroOverlay } from "@/components/IntroOverlay";
-import { MarketGameCanvas, type StageMode } from "@/components/MarketGameCanvas";
-import { OwnerPanel } from "@/components/OwnerPanel";
+import { ActionDeck } from "@/components/game/ActionDeck";
+import { levelForRound, salePrice, weatherOf } from "@/lib/roundEngine";
+import { playBoing, playChaChing, playClink } from "@/lib/soundFx";
 import { Scorecard } from "@/components/Scorecard";
+
+const IceCreamGameStage = dynamic(
+  () => import("@/components/game/IceCreamGameStage").then((mod) => mod.IceCreamGameStage),
+  { ssr: false },
+);
 
 export function RoomLoading() {
   return (
@@ -34,7 +40,8 @@ export function RoomClient({ code }: { code: string }) {
   const [booted, setBooted] = useState(false);
   const [joinError, setJoinError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
-  const [burst, setBurst] = useState<StageMode | null>(null);
+  const [burst, setBurst] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
   const [introStep, setIntroStep] = useState<"brief" | "mission">("brief");
   const [introStatus, setIntroStatus] = useState<string | null>(null);
   if (mounted && room && room.status !== introStatus) {
@@ -79,13 +86,22 @@ export function RoomClient({ code }: { code: string }) {
   const lastKey = room?.lastRound ? `${room.lastRound.round}:${room.lastRound.customerAction}` : "";
   useEffect(() => {
     if (!lastKey) {
-      setBurst(null);
+      setBurst(false);
       return;
     }
-    setBurst(lastKey.endsWith(":skip") ? "skip" : "buying");
-    const timer = window.setTimeout(() => setBurst(null), 2600);
+    setBurst(true);
+    const action = lastKey.split(":")[1];
+    if (action === "buy") playChaChing();
+    else if (action === "skip") playClink();
+    else playBoing();
+    const timer = window.setTimeout(() => setBurst(false), 2600);
     return () => window.clearTimeout(timer);
   }, [lastKey]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(timer);
+  }, []);
 
   if (normalized.length !== 4) {
     return (
@@ -108,7 +124,12 @@ export function RoomClient({ code }: { code: string }) {
 
   const match = room;
   const display = lang === "en" ? "font-serif" : "font-sans";
-  const mode: StageMode = burst ?? (match.phase === "shopping" ? "approach" : "wallet");
+  const eventLeft = match.status === "playing" && match.phase === "pricing" ? Math.max(0, (match.ice?.eventEndsAt ?? 0) - now) : 0;
+  const ice = match.ice;
+  const eventText =
+    eventLeft > 0
+      ? `${lang === "th" ? match.twist.titleTh : match.twist.titleEn} — ${lang === "th" ? match.twist.summaryTh : match.twist.summaryEn}`
+      : null;
 
   const showIntro =
     Boolean(seat && playerId) &&
@@ -132,12 +153,23 @@ export function RoomClient({ code }: { code: string }) {
       ) : (
         <main className="grid min-h-0 flex-1 grid-cols-[clamp(240px,24vw,320px)_minmax(0,1fr)_clamp(240px,24vw,320px)] gap-2 p-2">
           {playerId ? (
-            <OwnerPanel room={match} isOwner={seat === "owner"} playerId={playerId} />
+            <ActionDeck role="owner" room={match} playerId={playerId} isYou={seat === "owner"} eventLeftMs={eventLeft} />
           ) : (
             <div className="soft-card" />
           )}
           <div className="relative h-full min-h-0">
-            <MarketGameCanvas room={match} mode={mode} />
+            <IceCreamGameStage
+              live={{
+                level: levelForRound(match.round),
+                weather: weatherOf(match.twist.demandMultiplier),
+                phase: match.phase,
+                outcome: burst ? (ice?.lastOutcome ?? null) : null,
+                price: ice ? salePrice(ice.price, ice.perk) : 0,
+                popup: burst && ice?.lastOutcome === "deal" ? `+฿${ice.lastPaid}` : burst && ice ? `-฿${ice.lastWaste}` : "",
+              }}
+              eventText={eventText}
+              takeaway={burst ? (lang === "th" ? ice?.lastTakeawayTh : ice?.lastTakeawayEn) ?? null : null}
+            />
             {showIntro && seat && playerId ? (
               <IntroOverlay
                 room={match}
@@ -149,7 +181,7 @@ export function RoomClient({ code }: { code: string }) {
             ) : null}
           </div>
           {playerId ? (
-            <CustomerPanel room={match} isCustomer={seat === "customer"} playerId={playerId} />
+            <ActionDeck role="customer" room={match} playerId={playerId} isYou={seat === "customer"} eventLeftMs={eventLeft} />
           ) : (
             <div className="soft-card" />
           )}

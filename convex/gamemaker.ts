@@ -43,7 +43,7 @@ async function requestTwist(news: NewsHit | null, round: number): Promise<Genera
           {
             role: "system",
             content:
-              "You write one short sentence each for elementary students playing a Chiang Mai night-market game. Return only JSON. Do not invent prices or numbers. Pick twistId from the allowed list.",
+              "You write one short sentence each for Grade 4 students at a Thai ice cream cart. Twists are a heatwave, school's out, afternoon rain, cheaper ice, or pricier ice blocks. Return only JSON. Do not invent prices or numbers. Pick twistId from the allowed list.",
           },
           {
             role: "user",
